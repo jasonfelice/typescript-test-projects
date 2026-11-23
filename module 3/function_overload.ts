@@ -13,7 +13,7 @@ const transactions: Transaction[] = [
 ];
 
 function getTransactions(id: number): Transaction | undefined;
-function getTransactions(ids: number[]): Transaction[] | undefined;
+function getTransactions(ids: number[]): Transaction[];
 function getTransactions(idOrIds: number | number[]): Transaction | Transaction[] | undefined {
     if (Array.isArray(idOrIds)) {
         return transactions.filter(transaction => idOrIds.includes(transaction.id));
