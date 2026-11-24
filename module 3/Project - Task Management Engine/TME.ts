@@ -43,7 +43,7 @@ function findTask(id: number): Task | undefined {
   return tasks.find((task) => id === task.id);
 }
 
-function filterTasks<Type>(arr: Type[], callback: (arg: Type) => Boolean): Type[] {
+function filterTasks<Type>(arr: Type[], callback: (arg: Type) => boolean): Type[] {
   return arr.filter(callback);
 }
 
