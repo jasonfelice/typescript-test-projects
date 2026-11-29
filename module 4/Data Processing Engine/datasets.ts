@@ -14,6 +14,14 @@ interface Product {
   inStock: boolean;
 }
 
+type Sort = 'asc' | 'desc';
+
+type SortingRules<K> = {
+    property: KeysOfType<K, number | string>;
+    direction: Sort;
+}
+
+
 const employees: Employee[] = [
   { id: 1, name: "Jake", department: "Engineering", salary: 75000, active: true },
   { id: 2, name: "Sarah", department: "Marketing", salary: 55000, active: true },

@@ -11,7 +11,7 @@ function filterByMinimum<T>(list: T[], property: KeysOfType<T, number>, value: n
 }
 
 function sortItems<T>(list: T[], comparator: (a: T, b: T) => number):  T[] {
-    return list.sort(comparator);
+    return list.toSorted(comparator);
 }
 
 
@@ -20,22 +20,32 @@ function sortByProperty<T>(list: T[], property: KeysOfType<T, number | string>, 
         const valA = a[property];
         const valB = b[property];
 
-        switch(dirc) {
-          case 'asc':
-            if(typeof valA === 'string' && typeof valB === 'string') {
-              return valA.localeCompare(valB);
-            }   else {
-              return Number(valA)+ Number(valB);
-            } 
-          case 'desc':
-            if(typeof valA === 'string' && typeof valB === 'string') {
-              return valB.localeCompare(valA);
-            } else {
-              return Number(valA) - Number(valB);
-            } 
-          default:
-            const _exhaustiveCheck: never = dirc;
-            return _exhaustiveCheck;
+        const modifier = dirc === 'desc' ? -1 : 1;
+
+        if(typeof valA === 'string' && typeof valB === 'string') {
+           return valA.localeCompare(valB) * modifier;
+        } else {
+            return (Number(valA) - Number(valB)) * modifier;
         }
+    });
+}
+
+function sortByMultipleProperties<T>(list: T[], rules: SortingRules<T>[] ): T[] {
+    return [...list].sort((a, b) => {
+        for (const {property, direction} of rules) {
+            const valA = a[property];
+            const valB = b[property];
+
+            if (valA === valB) continue;
+
+            const modifier = direction === 'desc' ? -1 : 1;
+
+        if(typeof valA === 'string' && typeof valB === 'string') {
+           return valA.localeCompare(valB) * modifier;
+        } else {
+            return (valA > valB ? 1 : -1) * modifier;
+        }
+    }
+    return 0
     });
 }
