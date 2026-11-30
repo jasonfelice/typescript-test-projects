@@ -49,3 +49,35 @@ function sortByMultipleProperties<T>(list: T[], rules: SortingRules<T>[] ): T[] 
     return 0
     });
 }
+
+function pickProperties<T, K extends keyof T>(list: T[], properties: K[]): Pick<T, K>[] {
+    return list.map((item) => {
+    const result = {} as Pick<T, K>;
+    properties.forEach((key) => {
+      result[key] = item[key]
+    });
+    return result;
+  });
+}
+
+function omitProperties<T, K extends keyof T>(list: T[], properties: K[]): Omit<T, K>[] {
+  list.map((item) => {
+    for(const key of properties) {
+      delete item[key];
+    }
+  });
+  return list;
+}
+
+function pickOne<T, K extends keyof T>(item: T, properties: K[]): Pick<T, K> {
+  const result = {} as Pick<T, K>;
+  properties.map((key) => {
+    result[key] = item[key];
+  });
+  return result;
+}
+
+
+function transformItems<T, U>(list: T[], transformer: (x: T) => U): U[]  {
+  return list.map(transformer);
+}
