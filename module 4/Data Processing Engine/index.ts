@@ -81,3 +81,11 @@ function pickOne<T, K extends keyof T>(item: T, properties: K[]): Pick<T, K> {
 function transformItems<T, U>(list: T[], transformer: (x: T) => U): U[]  {
   return list.map(transformer);
 }
+
+function transformProperty<T, K extends keyof T, U>(list: T[], property: K, transformer: (x: T[K]) => U): U[]  {
+  const pluckAndFormat = (key: K, formatter: (val: T[K]) => U) => (item: T) => formatter(item[key]);
+
+  return list.map(
+    pluckAndFormat(property, transformer)
+);
+}
