@@ -113,3 +113,37 @@ function groupBy<T extends Record<K, PropertyKey>, K extends KeysOfType<T, strin
     }
     return result;
 }
+
+
+function sumBy<T>(list: T[], property: KeysOfType<T, number>): number {
+  if (list.length === 0) return 0;
+
+  return list.reduce((acc, cur) => {
+    acc += Number(cur[property]);
+    return acc;
+  }, 0);
+  
+}
+
+function averageBy<T>(list: T[], property: KeysOfType<T, number>): number {
+  if (list.length === 0) return 0;
+
+  const total = list.reduce((acc, cur) => {
+    acc += Number(cur[property]);
+    return acc;
+  }, 0);
+
+  return (total / list.length);
+}
+
+function minBy<T>(list: T[], property: KeysOfType<T, number>): T | undefined {
+  if (list.length === 0) return undefined;
+
+  return list.toSorted((a, b) => Number(a[property]) - Number(b[property]))[0];
+}
+
+function maxBy<T>(list: T[], property: KeysOfType<T, number>): T | undefined {
+  if (list.length === 0) return undefined;
+
+  return list.toSorted((a, b) => Number(b[property]) - Number(a[property]))[0];
+}
