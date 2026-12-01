@@ -89,3 +89,27 @@ function transformProperty<T, K extends keyof T, U>(list: T[], property: K, tran
     pluckAndFormat(property, transformer)
 );
 }
+
+type EmployeeDetails = ReturnType<typeof getEmployeeDetails>;
+
+
+function getEmployeeDetails(employee: Employee) {
+  return {
+    name: employee.name,
+    salary: employee.salary
+  };
+}
+
+const details: EmployeeDetails = getEmployeeDetails(employees[0]);
+
+
+function groupBy<T extends Record<K, PropertyKey>, K extends KeysOfType<T, string | number>>(list: T[], property: K): Record<T[K], T[]> {
+    const keysList = list.map((item) => item[property]);
+    const result = {} as Record<T[K], T[]>;
+
+    for(const key of keysList) {
+      const groupKey = key as T[K];
+      result[groupKey] = list.filter((item) => item[property] === groupKey)
+    }
+    return result;
+}
