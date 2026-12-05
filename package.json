@@ -1,0 +1,23 @@
+{
+  "name": "typescript-test-projects",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jasonfelice/typescript-test-projects.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/jasonfelice/typescript-test-projects/issues"
+  },
+  "homepage": "https://github.com/jasonfelice/typescript-test-projects#readme"
+}
