@@ -18,4 +18,13 @@ function getUserLocation(user: User): string {
     return user.address?.city ?? "Unknown";
 }
 
-getUserLocation(users[0]); // "Unknown"
+
+
+function handleError(error: unknown): string {
+    if(error instanceof Error) {
+        return error.message;
+    } else if (typeof error === "string") {
+        return error;
+    }
+    return "An unknown error occurred.";
+}
