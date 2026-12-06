@@ -19,9 +19,7 @@ class Vehicle {
   ) {}
 }
 
-type Constructor<T, Args extends unknown[]> = new (...args: Args) => T;
-
-function createInstance<T, Args extends unknown[]>(func: Constructor<T, Args>, ...args: Args): T {
+function createInstance<T, Args extends unknown[]>(func: { new (...args: Args): T }, ...args: Args): T {
   return new func(...args);
 }
 
