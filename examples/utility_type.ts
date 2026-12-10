@@ -9,3 +9,8 @@ type PickByValue<T, Value> = {
 type OptionalProperties<T> = {
     [K in keyof T as {} extends {[P in K]: T[P]} ? K : never]: T[K];
 }
+
+type RequiredKeys<T> = {
+    [K in keyof T]-?:
+        {} extends Pick<T, K> ? never : K;
+}[keyof T];
