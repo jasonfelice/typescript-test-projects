@@ -13,3 +13,10 @@ type UserResponse = ApiResponse<{
 }>;
 
 type UserData = ResponseData<UserResponse>;
+
+
+function extractData<T extends {data: ResponseData<T>}>(
+    response: T
+): ResponseData<T> {
+    return response.data;
+}
