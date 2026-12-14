@@ -15,8 +15,13 @@ type UserResponse = ApiResponse<{
 type UserData = ResponseData<UserResponse>;
 
 
-function extractData<T extends {data: ResponseData<T>}>(
+function extractData<D, T extends {data: D}>(
     response: T
-): ResponseData<T> {
+): D {
     return response.data;
 }
+
+type IsApiResponse<T> = T extends { status: number; data: unknown } ? true: false; // checks if T is an ApiResponse type
+
+type A = IsApiResponse<ApiResponse<{id: string, name: string}>>; // true
+type B = IsApiResponse<string>; // false
