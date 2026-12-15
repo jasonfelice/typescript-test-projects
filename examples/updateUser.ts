@@ -10,11 +10,9 @@ type EditableKeys<T> = {
     [K in keyof T]: NonNullable<T[K]> extends number | string ? K : never;
 }[keyof T];
 
+type UpdateFields<T> = Partial<{[P in EditableKeys<T>]: T[P]}>;
 
-type X = EditableKeys<User>;
-
-
-function updateFields<T>(obj: T, updates: Partial<{[P in EditableKeys<T>]: T[P]}>): T {
+function updateFields<T>(obj: T, updates: UpdateFields<T>): T {
    return {...obj, ...updates}
 }
 
