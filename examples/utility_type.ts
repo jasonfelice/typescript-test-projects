@@ -14,3 +14,11 @@ type RequiredKeys<T> = {
     [K in keyof T]-?:
         {} extends Pick<T, K> ? never : K;
 }[keyof T];
+
+
+type IsUnion<T, C = T> =
+    C extends T
+        ? [T] extends [C]
+            ? false
+            : true
+        : never;
