@@ -17,8 +17,24 @@ type RequiredKeys<T> = {
 
 
 type IsUnion<T, C = T> =
-    C extends T
-        ? [T] extends [C]
+    T extends C
+        ? [C] extends [T]
             ? false
             : true
         : never;
+
+
+type TypeCategory<T> =
+    T extends string ? "text" :
+    T extends number ? "numeric" :
+    T extends boolean ? "boolean" :
+    T extends readonly unknown[] ? "array" :
+    T extends (...args: any) => any ? "function" :
+    T extends null | undefined ? "nullish" :
+    T extends object ? "object" :
+    never;
+
+type Unwrap<T> =
+    T extends Promise<infer P> ? Unwrap<P> :
+    T extends readonly (infer I)[] ? Unwrap<I> :
+    T;
