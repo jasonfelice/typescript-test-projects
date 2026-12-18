@@ -34,6 +34,12 @@ type TypeCategory<T> =
     T extends object ? "object" :
     never;
 
+
+// Recursively unwraps a type from Promise or Array
+
+type DeepArray<T> = T extends (infer U)[] ? DeepArray<U> : T;
+type X = DeepArray<number[][][][]>; // number
+
 type Unwrap<T> =
     T extends Promise<infer P> ? Unwrap<P> :
     T extends readonly (infer I)[] ? Unwrap<I> :
