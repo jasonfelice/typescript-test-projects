@@ -44,3 +44,11 @@ type Unwrap<T> =
     T extends Promise<infer P> ? Unwrap<P> :
     T extends readonly (infer I)[] ? Unwrap<I> :
     T;
+
+type DeepReadonly<T> = {
+    readonly [K in keyof T]: T[K] extends object
+        ? DeepReadonly<T[K]>
+        : T[K];
+};
+
+type ReadonlyUser = DeepReadonly<{name: string, address: {city: string}}>; // Readonly properties of User
