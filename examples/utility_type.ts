@@ -52,3 +52,13 @@ type DeepReadonly<T> = {
 };
 
 type ReadonlyUser = DeepReadonly<{name: string, address: {city: string}}>; // Readonly properties of User
+
+
+
+type DeepPartial<T> = {
+    [K in keyof T]?: T[K] extends object
+        ? DeepPartial<T[K]>
+        : T[K];
+};
+
+type PartialUser = DeepPartial<{name: string, address: {city: string}}>; // Partial properties of User
