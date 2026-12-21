@@ -62,3 +62,9 @@ type DeepPartial<T> = {
 };
 
 type PartialUser = DeepPartial<{name: string, address: {city: string}}>; // Partial properties of User
+
+
+type Flatten<T> = T extends (infer U)[] ? Flatten<U> : T;
+
+type flattenedA = Flatten<[1, [2, 3], [[4]], 5]>;  // 1 | 2 | 3 | 4 | 5
+type flattenedB = Flatten<[[string], [[number]], boolean]>;  // string | number | boolean
