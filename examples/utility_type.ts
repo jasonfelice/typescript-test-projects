@@ -68,3 +68,24 @@ type Flatten<T> = T extends (infer U)[] ? Flatten<U> : T;
 
 type flattenedA = Flatten<[1, [2, 3], [[4]], 5]>;  // 1 | 2 | 3 | 4 | 5
 type flattenedB = Flatten<[[string], [[number]], boolean]>;  // string | number | boolean
+
+
+type TupleToNestedObject<Keys, Value> =
+    Keys extends [infer First extends PropertyKey, ...infer Rest extends PropertyKey[]]
+        ? {
+           [K in First]:   TupleToNestedObject<Rest, Value>
+        }
+        : Value;
+
+
+type A = TupleToNestedObject<
+    ["user", "profile", "name"],
+    string
+>;
+// {
+//     user: {
+//         profile: {
+//             name: string;
+//         };
+//     };
+// }
